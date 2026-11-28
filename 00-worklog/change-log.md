@@ -12,3 +12,4 @@
 | 2026-11-11 | Windows 10 | Rattachement de la VM existante à LAN_USERS | Premier poste client | Tests connectivité et Wireshark | `01-evidence/04-windows/` |
 | 2026-11-11 | pfSense | Alias et règles de pare-feu (LAN_USERS, LAN_GUESTS, MGMT_ADMIN) | Segmentation et refus par défaut | Tests de blocage et d'autorisation | `01-evidence/03-pfsense/` |
 | 2026-11-11 | pfSense | Désactivation des règles « Default allow LAN to any » | Appliquer le refus par défaut | Accès WebGUI vérifié | `01-evidence/03-pfsense/` |
+| 2026-11-28 | Windows 10 | Finalisation du durcissement | Réduction de la surface d’attaque | Tests de validation | `01-evidence/04-windows/` |

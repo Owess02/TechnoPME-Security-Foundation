@@ -93,3 +93,28 @@
 - Packet Capture pfSense et capture Wireshark filtrée (CAP-PF-026 et 027).
 - Rangement des captures de la Phase 3.
 - Phase 5 : durcissement de Windows 10.
+## 2026-11-28 — Phase 5
+
+### Objectifs
+- Finaliser SMBv1.
+- Configurer Defender.
+- Activer le pare-feu.
+- Appliquer les mises à jour.
+- Créer le script d’audit.
+- Tester les contrôles.
+
+### Réalisations
+- SMBv1 vérifié.
+- Defender configuré.
+- Pare-feu activé.
+- Mises à jour vérifiées.
+- Script d’audit créé.
+- Tests réalisés.
+
+### Difficultés
+- Aucune difficulté majeure.
+
+### Prochaines étapes
+- Déployer Ubuntu Server.
+- Durcir Ubuntu.
+- Déployer Wazuh.

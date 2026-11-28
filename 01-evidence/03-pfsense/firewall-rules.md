@@ -66,3 +66,4 @@ Les règles « Default allow LAN to any » (IPv4 et IPv6) sont désactivées.
 ## 8. Preuves
 
 - CAP-PF-015 à CAP-PF-025 dans `01-evidence/03-pfsense/`.
+- Captures complémentaires : CAP-PF-018b, 019, 024, 025, 026, 027, et phase4-wireshark.pcapng.
