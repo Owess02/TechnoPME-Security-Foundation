@@ -319,8 +319,17 @@ TechnoPME-Security-Foundation/
 
 **Projet en cours de réalisation.**
 
-Les phases sont documentées progressivement avec les configurations, preuves techniques, résultats de tests, mesures correctives et analyses d’incidents.
-
+| Phase | Contenu | Statut |
+|---|---|---|
+| 0 | Cadrage, politiques, règles d'engagement | Terminée |
+| 1 | Segmentation VMware (4 zones) | Terminée |
+| 2 | Pare-feu pfSense | Terminée |
+| 3 | DHCP, DNS, poste Windows 10 | Terminée |
+| 4 | Règles de filtrage inter-zones | Terminée |
+| 5 | Durcissement Windows 10 | Terminée |
+| 6 | Zone serveurs : Ubuntu et Windows Server | Terminée (13/13 tests validés) |
+| 7 | Supervision SOC (Wazuh) | En cours |
+| 8 à 12 | Vulnérabilités, tests d'intrusion, réponse à incident, sauvegarde, rapport final | Planifiées |
 ---
 
 **TechnoPME Security Foundation**  

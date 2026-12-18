@@ -118,3 +118,58 @@
 - Déployer Ubuntu Server.
 - Durcir Ubuntu.
 - Déployer Wazuh.
+## 2026-12-04 — Phase 6 : règles de la zone LAN_Servers
+
+### Objectifs
+- Définir les alias et règles de LAN_SERVERS et MGMT_ADMIN.
+- Rendre le DNS et les mises à jour disponibles pour les serveurs.
+
+### Réalisations
+- Alias SRV_HOSTS, ADMIN_HOSTS (corrigé en 192.168.100.5), WAZUH_MANAGER, WAZUH_PORTS, WEB_PORTS.
+- Règles FW-014 à FW-020 (LAN_SERVERS), FW-012 et FW-021 (MGMT_ADMIN).
+- Résolveur DNS étendu aux quatre interfaces internes ; remplacements d'hôte tpme-srv01 et tpme-dc01.
+
+### Difficultés
+- Résolution DNS en échec depuis Ubuntu (ISS-007).
+- Poste d'administration sans DNS ni Internet : FW-022 et FW-023 ajoutées (ISS-009).
+
+### Décisions
+- Les remplacements d'hôte tpme-mon01, tpme-vuln01 et tpme-fw01 sont différés tant que les adresses réelles ne sont pas confirmées.
+
+## 2026-12-XX — Phase 6 : durcissement d'Ubuntu Server (TPME-SRV01)
+
+### Réalisations
+- Réseau statique 192.168.20.11/24 vérifié ; mises à jour complètes ; snapshot « avant-durcissement ».
+- Authentification SSH par clé (ed25519 avec passphrase), puis durcissement via 00-technopme-hardening.conf.
+- UFW (SSH depuis 192.168.100.5 uniquement), Fail2ban, Auditd (5 règles), script d'audit.
+
+### Difficultés
+- Fail2ban ne bannissait pas (ISS-008) : valeurs déplacées dans jail.d/technopme.local.
+
+### Pratiques opérationnelles retenues
+- Contrôler le nom d'hôte avant toute commande sudo.
+- Garder la console VMware comme accès hors bande avant chaque durcissement.
+- Ordre des opérations : clé SSH avant désactivation du mot de passe, règle UFW avant activation, test de session avant désactivation des comptes administrateur.
+
+## 2026-12-XX — Phase 6 : Windows Server (TPME-DC01)
+
+### Réalisations
+- Windows Server 2025 Datacenter Evaluation (build 26100) ; 192.168.20.10/24 ; DNS et HTTPS validés.
+- Compte tpme.srvadmin créé ; Administrator et AKPA OWESS désactivés après test de session.
+- Pare-feu (trois profils, LogBlocked), SMBv1 désactivé, Defender actif.
+
+### Difficultés
+- Arrêt brutal de l'hôte (coupure de courant) : VM recréée (ISS-011).
+
+### Décisions
+- Édition Datacenter Evaluation conservée, expiration à 180 jours inscrite au registre des risques.
+
+## 2026-12-18 — Phase 6 : consolidation de la documentation
+
+### Réalisations
+- Collecte des journaux et des configurations effectives, manifeste SHA-256.
+- Mise à jour du registre des risques, de l'inventaire et des règles pfSense.
+
+### Restant avant clôture
+- C5 (RDP restreint), tests T-06 et T-09 à T-12, captures CAP-SRV-007 à CAP-SRV-010, CAP-LIN-008.
+- Vérifier la cause racine de l'incident Fail2ban.
