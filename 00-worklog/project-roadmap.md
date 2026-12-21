@@ -55,35 +55,36 @@
 
 ## Phase 5 — Windows 10
 
-- [ ] Créer la VM Windows 10
-- [ ] Installer Windows
-- [ ] Capturer l’état initial
-- [ ] Créer les comptes
-- [ ] Appliquer la politique de mots de passe
-- [ ] Durcir le système
-- [ ] Créer un script d’audit PowerShell
-- [ ] Sauvegarder et restaurer
+- [x] Créer la VM Windows 10
+- [x] Installer Windows
+- [x] Capturer l’état initial
+- [x] Créer les comptes
+- [x] Appliquer la politique de mots de passe
+- [x] Durcir le système
+- [x] Créer un script d’audit PowerShell
+- [x] Sauvegarder et restaurer
 
-## Phase 6 — Ubuntu Server
+## Phase 6 — Zone LAN_Servers (Ubuntu et Windows Server)
+- [x] Alias et règles pfSense (LAN_SERVERS, MGMT_ADMIN)
+- [x] Résolveur DNS et remplacements d'hôte (srv01, dc01)
+- [x] Ubuntu : réseau statique, mises à jour, snapshot
+- [x] Ubuntu : SSH par clé et durcissement
+- [x] Ubuntu : UFW, Fail2ban, Auditd, script d'audit
+- [x] Windows Server : déploiement, réseau, comptes, pare-feu, Defender
+- [ ] Windows Server : RDP restreint (C5)
+- [ ] Tests T-06, T-09 à T-12
+- [ ] Collecte des journaux, manifeste SHA-256, log-analysis.md
+- [ ] Documentation finale et commit
 
-- [ ] Créer la VM Ubuntu Server
-- [ ] Configurer une IP statique
-- [ ] Durcir SSH
-- [ ] Configurer UFW
-- [ ] Configurer Fail2ban
-- [ ] Configurer Auditd
-- [ ] Créer un script d’audit Bash
-- [ ] Sauvegarder et restaurer
-
-## Phase 7 — Supervision SOC
-
-- [ ] Créer la VM Wazuh
-- [ ] Installer Wazuh
-- [ ] Déployer les agents Windows/Linux
-- [ ] Centraliser les journaux
-- [ ] Créer des règles personnalisées
-- [ ] Créer des tableaux de bord
-- [ ] Tester les alertes
+## Phase 7 — Supervision SOC (Wazuh)
+- [x] VM TPME-MON01 (Ubuntu 26.04, 4 vCPU, VMnet5)
+- [x] Règles pfSense FW-024 à FW-027, Host Override
+- [x] Installation de Wazuh 4.14
+- [ ] Validation des services et du dashboard (CAP-SIEM-003, CAP-SIEM-004)
+- [ ] Snapshot « apres-wazuh »
+- [ ] FW-028 et agents (Ubuntu, Windows Server, Windows 10)
+- [ ] Durcissement de TPME-MON01
+- [ ] Règles de détection et tableaux de bord
 
 ## Phase 8 — Gestion des vulnérabilités
 

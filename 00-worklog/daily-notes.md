@@ -173,3 +173,15 @@
 ### Restant avant clôture
 - C5 (RDP restreint), tests T-06 et T-09 à T-12, captures CAP-SRV-007 à CAP-SRV-010, CAP-LIN-008.
 - Vérifier la cause racine de l'incident Fail2ban.
+## 2026-12-XX — Phase 7 : déploiement de Wazuh
+
+### Réalisations
+- VM TPME-MON01 (Ubuntu 26.04 LTS, 4 vCPU) sur VMnet5, IP 192.168.100.10.
+- IP MGMT_ADMIN de pfSense en statique ; règles FW-024 à FW-027 ; Host Override tpme-mon01.
+- Wazuh 4.14 installé (manager, indexer, dashboard) ; snapshot « avant-wazuh ».
+
+### Décisions
+- Ressources hôte limitées : validation et agents repris dès que la machine le permet.
+
+### Restant
+- Validation des services et du dashboard, snapshot « apres-wazuh », agents, FW-028, durcissement de TPME-MON01.

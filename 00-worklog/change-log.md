@@ -32,4 +32,7 @@
 | 2026-12-XX | Windows Server | Déploiement TPME-DC01 (2025 Datacenter Evaluation, build 26100), IP 192.168.20.10/24 | Futur contrôleur de domaine | ipconfig, nslookup, HTTPS | CAP-SRV-004, 005 |
 | 2026-12-XX | Windows Server | Compte tpme.srvadmin ; Administrator et AKPA OWESS désactivés ; pare-feu, SMBv1, Defender | Moindre privilège | Test de session, Get-NetFirewallProfile | CAP-SRV-006 |
 | 2026-12-XX | Windows Server | RDP avec NLA, limité à 192.168.100.5 | Administration restreinte | T-11, T-12 (en attente) | CAP-SRV-008, 009 |
-| 2026-12-18 | Preuves | Collecte des journaux et configurations, manifeste SHA-256 | Traçabilité des tests | Contrôle d'intégrité | `01-evidence/` |
+| 2026-12-18 | Preuves | Collecte des journaux et configurations, manifeste SHA-256 | Traçabilité des tests | Contrôle d'intégrité | `01-evidence/` || 2026-12-XX | pfSense | IP MGMT_ADMIN fixée en statique (192.168.100.1) | Stabilité des clients statiques | Accès à la VM Wazuh | CAP-SIEM-002 |
+| 2026-12-XX | pfSense | Règles FW-024 à FW-027 sur MGMT_ADMIN ; Host Override tpme-mon01 | DNS, NTP, téléchargements et administration de la VM Wazuh | Installation réussie | CAP-SIEM-002 |
+| 2026-12-XX | TPME-MON01 | Création de la VM (Ubuntu 26.04, 4 vCPU), snapshot « avant-wazuh » | Plateforme de supervision | Démarrage et réseau | CAP-SIEM-001 |
+| 2026-12-XX | TPME-MON01 | Installation de Wazuh 4.14 (manager, indexer, dashboard) | SIEM/XDR | Validation des services en attente | CAP-SIEM-003 (à faire) |
